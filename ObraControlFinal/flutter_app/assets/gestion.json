@@ -1,0 +1,821 @@
+{
+  "menu": [
+    {
+      "name": "Panel de obra",
+      "path": "dashboard",
+      "roles": "IAP",
+      "actions": [],
+      "detail": false
+    },
+    {
+      "name": "Obras",
+      "path": "/obras",
+      "roles": "IAP",
+      "actions": [
+        {
+          "label": "Crear obra",
+          "verb": "POST",
+          "path": "/obras",
+          "fields": [
+            "nombre",
+            "direccion",
+            "codigo?",
+            "descripcion?",
+            "ubicacion?",
+            "ingenieroUid?",
+            "fechaInicio?",
+            "fechaFinEstimada?"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Editar",
+          "verb": "PUT",
+          "path": "/obras/{id}",
+          "fields": [
+            "nombre",
+            "direccion",
+            "codigo?",
+            "descripcion?",
+            "ubicacion?",
+            "ingenieroUid?",
+            "fechaInicio?",
+            "fechaFinEstimada?",
+            "fechaFinReal?"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cambiar estado",
+          "verb": "PATCH",
+          "path": "/obras/{id}/estado",
+          "fields": [
+            "estado"
+          ],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Solicitudes",
+      "path": "solicitudes",
+      "roles": "IA",
+      "actions": [
+        {
+          "label": "Nueva solicitud",
+          "verb": "POST",
+          "path": "solicitudes",
+          "fields": [
+            "partida",
+            "zona",
+            "prioridad",
+            "materialId",
+            "cantidad",
+            "observacion?"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Entregar",
+          "verb": "POST",
+          "path": "solicitudes/{id}/atender",
+          "fields": [
+            "materialId",
+            "cantidad"
+          ],
+          "roles": "IA",
+          "row": true
+        },
+        {
+          "label": "Rechazar",
+          "verb": "POST",
+          "path": "solicitudes/{id}/rechazar",
+          "fields": [],
+          "roles": "IA",
+          "row": true
+        },
+        {
+          "label": "Cancelar solicitud",
+          "verb": "POST",
+          "path": "solicitudes/{id}/cancelar",
+          "fields": [],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": true
+    },
+    {
+      "name": "Presupuesto",
+      "path": "resumen-financiero",
+      "roles": "IP",
+      "actions": [
+        {
+          "label": "Definir presupuesto",
+          "verb": "PUT",
+          "path": "presupuesto",
+          "fields": [
+            "monto"
+          ],
+          "roles": "I",
+          "row": false
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Distribución por partida",
+      "path": "presupuesto/detalles",
+      "roles": "IP",
+      "actions": [
+        {
+          "label": "Asignar monto",
+          "verb": "PUT",
+          "path": "presupuesto/detalles",
+          "fields": [
+            "partidaId",
+            "monto"
+          ],
+          "roles": "I",
+          "row": false
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Gastos",
+      "path": "gastos",
+      "roles": "IP",
+      "actions": [
+        {
+          "label": "Registrar gasto",
+          "verb": "POST",
+          "path": "gastos",
+          "fields": [
+            "categoria",
+            "monto",
+            "fecha",
+            "partidaId?",
+            "proveedor?",
+            "comprobante?",
+            "observacion?"
+          ],
+          "roles": "I",
+          "row": false
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Cronograma",
+      "path": "cronograma",
+      "roles": "IP",
+      "actions": [
+        {
+          "label": "Nueva actividad",
+          "verb": "POST",
+          "path": "cronograma",
+          "fields": [
+            "nombre",
+            "responsable",
+            "inicio",
+            "fin",
+            "peso",
+            "partidaId?",
+            "descripcion?"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Registrar avance",
+          "verb": "POST",
+          "path": "avances",
+          "fields": [
+            "porcentaje",
+            "descripcion?"
+          ],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Avance físico",
+      "path": "resumen-avance",
+      "roles": "IP",
+      "actions": [],
+      "detail": false
+    },
+    {
+      "name": "Historial de avances",
+      "path": "avances",
+      "roles": "IP",
+      "actions": [],
+      "detail": false
+    },
+    {
+      "name": "Evidencias",
+      "path": "evidencias",
+      "roles": "IP",
+      "actions": [
+        {
+          "label": "Subir foto",
+          "verb": "UPLOAD",
+          "path": "evidencias",
+          "fields": [
+            "descripcion",
+            "avanceId?",
+            "visible"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Ver imagen",
+          "verb": "IMAGE",
+          "path": "evidencias/{id}",
+          "fields": [],
+          "roles": "IP",
+          "row": true
+        },
+        {
+          "label": "Archivar",
+          "verb": "DELETE",
+          "path": "evidencias/{id}",
+          "fields": [],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Consultas",
+      "path": "consultas",
+      "roles": "IP",
+      "actions": [
+        {
+          "label": "Preguntar",
+          "verb": "POST",
+          "path": "consultas",
+          "fields": [
+            "asunto",
+            "mensaje"
+          ],
+          "roles": "P",
+          "row": false
+        },
+        {
+          "label": "Responder",
+          "verb": "POST",
+          "path": "consultas/{id}/respuestas",
+          "fields": [
+            "mensaje"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cerrar consulta",
+          "verb": "PATCH",
+          "path": "consultas/{id}/estado",
+          "fields": [],
+          "roles": "IP",
+          "row": true
+        }
+      ],
+      "detail": true
+    },
+    {
+      "name": "Fichas de materiales",
+      "path": "materiales?incluirInactivos=true",
+      "roles": "I",
+      "actions": [
+        {
+          "label": "Nuevo material",
+          "verb": "POST",
+          "path": "materiales",
+          "fields": [
+            "codigo",
+            "nombre",
+            "unidad",
+            "ubicacion",
+            "costoUnitario",
+            "stockMinimo",
+            "stockObjetivo",
+            "categoriaId?",
+            "descripcion?"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Editar material",
+          "verb": "PUT",
+          "path": "materiales/{id}",
+          "fields": [
+            "codigo",
+            "nombre",
+            "unidad",
+            "ubicacion",
+            "costoUnitario",
+            "stockMinimo",
+            "stockObjetivo",
+            "categoriaId?",
+            "descripcion?"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cambiar disponibilidad",
+          "verb": "PATCH",
+          "path": "materiales/{id}/estado",
+          "fields": [
+            "activo"
+          ],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Movimientos",
+      "path": "movimientos",
+      "roles": "IA",
+      "actions": [
+        {
+          "label": "Ingreso",
+          "verb": "POST",
+          "path": "movimientos",
+          "fields": [
+            "materialId",
+            "cantidad",
+            "observacion?"
+          ],
+          "roles": "IA",
+          "row": false,
+          "tipo": "INGRESO"
+        },
+        {
+          "label": "Salida",
+          "verb": "POST",
+          "path": "movimientos",
+          "fields": [
+            "materialId",
+            "cantidad",
+            "partida",
+            "zona",
+            "observacion?"
+          ],
+          "roles": "IA",
+          "row": false,
+          "tipo": "SALIDA"
+        },
+        {
+          "label": "Devolución",
+          "verb": "POST",
+          "path": "movimientos",
+          "fields": [
+            "materialId",
+            "cantidad",
+            "salidaId",
+            "observacion?"
+          ],
+          "roles": "IA",
+          "row": false,
+          "tipo": "DEVOLUCION"
+        },
+        {
+          "label": "Merma",
+          "verb": "POST",
+          "path": "movimientos",
+          "fields": [
+            "materialId",
+            "cantidad",
+            "observacion"
+          ],
+          "roles": "IA",
+          "row": false,
+          "tipo": "MERMA"
+        },
+        {
+          "label": "Conteo",
+          "verb": "POST",
+          "path": "movimientos",
+          "fields": [
+            "materialId",
+            "cantidad",
+            "saldoEsperado",
+            "observacion"
+          ],
+          "roles": "I",
+          "row": false,
+          "tipo": "CONTEO"
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Partidas",
+      "path": "partidas?incluirInactivos=true",
+      "roles": "IAP",
+      "actions": [
+        {
+          "label": "Agregar",
+          "verb": "POST",
+          "path": "partidas",
+          "fields": [
+            "nombre"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Editar",
+          "verb": "PUT",
+          "path": "partidas/{id}",
+          "fields": [
+            "nombre"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cambiar estado",
+          "verb": "PUT",
+          "path": "partidas/{id}/activo",
+          "fields": [
+            "activo"
+          ],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Zonas",
+      "path": "zonas?incluirInactivos=true",
+      "roles": "IAP",
+      "actions": [
+        {
+          "label": "Agregar",
+          "verb": "POST",
+          "path": "zonas",
+          "fields": [
+            "nombre"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Editar",
+          "verb": "PUT",
+          "path": "zonas/{id}",
+          "fields": [
+            "nombre"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cambiar estado",
+          "verb": "PUT",
+          "path": "zonas/{id}/activo",
+          "fields": [
+            "activo"
+          ],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Categorías",
+      "path": "categorias?incluirInactivos=true",
+      "roles": "IAP",
+      "actions": [
+        {
+          "label": "Agregar",
+          "verb": "POST",
+          "path": "categorias",
+          "fields": [
+            "nombre"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Editar",
+          "verb": "PUT",
+          "path": "categorias/{id}",
+          "fields": [
+            "nombre"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cambiar estado",
+          "verb": "PUT",
+          "path": "categorias/{id}/activo",
+          "fields": [
+            "activo"
+          ],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Proveedores",
+      "path": "proveedores?incluirInactivos=true",
+      "roles": "IA",
+      "actions": [
+        {
+          "label": "Agregar",
+          "verb": "POST",
+          "path": "proveedores",
+          "fields": [
+            "nombre"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Editar",
+          "verb": "PUT",
+          "path": "proveedores/{id}",
+          "fields": [
+            "nombre"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cambiar estado",
+          "verb": "PUT",
+          "path": "proveedores/{id}/activo",
+          "fields": [
+            "activo"
+          ],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Notificaciones",
+      "path": "/notificaciones",
+      "roles": "IAP",
+      "actions": [
+        {
+          "label": "Marcar todas como leídas",
+          "verb": "PATCH",
+          "path": "/notificaciones/leer-todas",
+          "fields": [],
+          "roles": "IAP",
+          "row": false
+        },
+        {
+          "label": "Marcar leída",
+          "verb": "PATCH",
+          "path": "/notificaciones/{id}/leida",
+          "fields": [],
+          "roles": "IAP",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Dar acceso al equipo",
+      "path": "invitaciones",
+      "roles": "I",
+      "detail": false,
+      "actions": [
+        {
+          "label": "Agregar por correo",
+          "path": "invitaciones",
+          "verb": "POST",
+          "fields": [
+            "nombre",
+            "apellido",
+            "telefono?",
+            "correo",
+            "rolInvitado"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Generar otra clave",
+          "path": "invitaciones/{id}/reenviar",
+          "verb": "POST",
+          "fields": [],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cancelar acceso pendiente",
+          "path": "invitaciones/{id}",
+          "verb": "DELETE",
+          "fields": [],
+          "roles": "I",
+          "row": true
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "path": "/usuarios",
+      "roles": "I",
+      "actions": [
+        {
+          "label": "Vincular cuenta verificada",
+          "verb": "POST",
+          "path": "/usuarios",
+          "fields": [
+            "correo",
+            "rol",
+            "uidConfirmado?"
+          ],
+          "roles": "I",
+          "row": false
+        },
+        {
+          "label": "Cambiar rol",
+          "verb": "PUT",
+          "path": "/usuarios/{uid}",
+          "fields": [
+            "rol"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Cambiar acceso",
+          "verb": "PATCH",
+          "path": "/usuarios/{uid}/estado",
+          "fields": [
+            "activo"
+          ],
+          "roles": "I",
+          "row": true
+        },
+        {
+          "label": "Asignar a esta obra",
+          "verb": "PUT",
+          "path": "asignaciones/{uid}",
+          "fields": [],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Equipo asignado",
+      "path": "asignaciones",
+      "roles": "I",
+      "actions": [
+        {
+          "label": "Retirar de la obra",
+          "verb": "DELETE",
+          "path": "asignaciones/{uid}",
+          "fields": [],
+          "roles": "I",
+          "row": true
+        }
+      ],
+      "detail": false
+    },
+    {
+      "name": "Auditoría",
+      "path": "/auditoria",
+      "roles": "I",
+      "actions": [],
+      "detail": false
+    },
+    {
+      "name": "Reportes",
+      "path": "dashboard",
+      "roles": "IAP",
+      "actions": [
+        {
+          "label": "Descargar",
+          "verb": "FILE",
+          "path": "reportes",
+          "fields": [
+            "informe",
+            "formato",
+            "desde?",
+            "hasta?",
+            "materialId?",
+            "partida?"
+          ],
+          "roles": "IAP",
+          "row": false
+        }
+      ],
+      "detail": false
+    }
+  ],
+  "options": {
+    "estado": [
+      "PLANIFICADA",
+      "EN_EJECUCION",
+      "SUSPENDIDA",
+      "FINALIZADA",
+      "CANCELADA"
+    ],
+    "prioridad": [
+      "BAJA",
+      "MEDIA",
+      "ALTA",
+      "URGENTE"
+    ],
+    "categoria": [
+      "MATERIALES",
+      "MANO_DE_OBRA",
+      "EQUIPOS",
+      "TRANSPORTE",
+      "OTROS"
+    ],
+    "visible": [
+      "false",
+      "true"
+    ],
+    "activo": [
+      "true",
+      "false"
+    ],
+    "rol": [
+      "PROPIETARIO",
+      "ALMACENERO",
+      "ADMINISTRADOR"
+    ],
+    "informe": [
+      "INVENTARIO",
+      "KARDEX",
+      "INGRESOS",
+      "SALIDAS",
+      "MERMAS",
+      "DEVOLUCIONES",
+      "SOLICITUDES",
+      "VALORIZACION",
+      "PRESUPUESTO",
+      "GASTOS",
+      "AVANCES",
+      "RESUMEN"
+    ],
+    "formato": [
+      "pdf",
+      "xlsx"
+    ],
+    "rolInvitado": [
+      "PROPIETARIO",
+      "ALMACENERO"
+    ]
+  },
+  "numbers": [
+    "materialId",
+    "cantidad",
+    "salidaId",
+    "saldoEsperado",
+    "costoUnitario",
+    "stockMinimo",
+    "stockObjetivo",
+    "categoriaId",
+    "partidaId",
+    "monto",
+    "peso",
+    "porcentaje",
+    "actividadId",
+    "avanceId"
+  ],
+  "restricted": {
+    "P": [
+      "SOLICITUDES"
+    ],
+    "A": [
+      "VALORIZACION",
+      "PRESUPUESTO",
+      "GASTOS",
+      "AVANCES"
+    ],
+    "I": []
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "menu": {
+    "ADMINISTRADOR": {
+      "label": "Administrador",
+      "fast": [
+        "Consultas",
+        "Solicitudes",
+        "Gastos",
+        "Dar acceso al equipo"
+      ],
+      "tabs": [
+        "Inicio",
+        "Obras",
+        "Materiales",
+        "Evidencias",
+        "Reportes"
+      ],
+      "groups": [
+        {
+          "title": "Obra y avances",
+          "icon": "apartment",
+          "items": [
+            "Obras",
+            "Cronograma",
+            "Avance físico",
+            "Historial de avances",
+            "Evidencias",
+            "Consultas"
+          ]
+        },
+        {
+          "title": "Almacén",
+          "icon": "inventory_2",
+          "items": [
+            "Materiales",
+            "Kardex",
+            "Movimientos",
+            "Solicitudes",
+            "Fichas de materiales"
+          ]
+        },
+        {
+          "title": "Presupuesto y gastos",
+          "icon": "payments",
+          "items": [
+            "Presupuesto",
+            "Distribución por partida",
+            "Gastos",
+            "Reportes"
+          ]
+        },
+        {
+          "title": "Equipo y permisos",
+          "icon": "group",
+          "items": [
+            "Dar acceso al equipo",
+            "Usuarios",
+            "Equipo asignado",
+            "Auditoría"
+          ]
+        },
+        {
+          "title": "Organización",
+          "icon": "folder",
+          "items": [
+            "Partidas",
+            "Zonas",
+            "Categorías",
+            "Proveedores",
+            "Notificaciones"
+          ]
+        }
+      ]
+    },
+    "ALMACENERO": {
+      "label": "Almacenero",
+      "fast": [
+        "Movimientos",
+        "Solicitudes"
+      ],
+      "tabs": [
+        "Inicio",
+        "Materiales",
+        "Solicitudes",
+        "Kardex",
+        "Reportes"
+      ],
+      "groups": [
+        {
+          "title": "Obra y avances",
+          "icon": "apartment",
+          "items": [
+            "Obras"
+          ]
+        },
+        {
+          "title": "Almacén",
+          "icon": "inventory_2",
+          "items": [
+            "Materiales",
+            "Kardex",
+            "Movimientos",
+            "Solicitudes"
+          ]
+        },
+        {
+          "title": "Informes",
+          "icon": "payments",
+          "items": [
+            "Reportes"
+          ]
+        },
+        {
+          "title": "Organización",
+          "icon": "folder",
+          "items": [
+            "Partidas",
+            "Zonas",
+            "Categorías",
+            "Proveedores",
+            "Notificaciones"
+          ]
+        }
+      ]
+    },
+    "PROPIETARIO": {
+      "label": "Dueño de obra",
+      "fast": [
+        "Avance físico",
+        "Consultas"
+      ],
+      "tabs": [
+        "Inicio",
+        "Evidencias",
+        "Consultas",
+        "Reportes"
+      ],
+      "groups": [
+        {
+          "title": "Obra y avances",
+          "icon": "apartment",
+          "items": [
+            "Obras",
+            "Cronograma",
+            "Avance físico",
+            "Historial de avances",
+            "Evidencias",
+            "Consultas"
+          ]
+        },
+        {
+          "title": "Presupuesto y gastos",
+          "icon": "payments",
+          "items": [
+            "Presupuesto",
+            "Distribución por partida",
+            "Gastos",
+            "Reportes"
+          ]
+        },
+        {
+          "title": "Organización",
+          "icon": "folder",
+          "items": [
+            "Partidas",
+            "Zonas",
+            "Categorías",
+            "Notificaciones"
+          ]
+        }
+      ]
+    }
+  },
+  "icons": {
+    "Inicio": "dashboard",
+    "Obras": "apartment",
+    "Materiales": "inventory_2",
+    "Evidencias": "photo_camera",
+    "Reportes": "bar_chart",
+    "Consultas": "forum",
+    "Solicitudes": "assignment",
+    "Gastos": "payments",
+    "Dar acceso al equipo": "person_add",
+    "Movimientos": "swap_vert",
+    "Avance físico": "insights",
+    "Kardex": "history"
+  },
+  "codes": {
+    "account_circle": 57411,
+    "arrow_back": 57490,
+    "arrow_drop_down": 57496,
+    "insights": 58183,
+    "refresh": 58644,
+    "person_add": 58514,
+    "assignment": 57509,
+    "group": 58091,
+    "apartment": 57481,
+    "folder": 58019,
+    "expand_more": 57926,
+    "forum": 58051,
+    "swap_vert": 58919,
+    "bar_chart": 57548,
+    "chevron_right": 57695,
+    "business": 57627,
+    "photo_camera": 58550,
+    "dashboard": 57777,
+    "inventory_2": 58186,
+    "payments": 58498,
+    "expand_less": 57925,
+    "check": 57686,
+    "close": 57706,
+    "history": 58132,
+    "notifications": 58447
+  }
+}

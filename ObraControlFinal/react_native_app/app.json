@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "ObraControl",
+    "slug": "obracontrol-movil",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "pe.obracontrol.inventario",
+      "permissions": [
+        "android.permission.ACCESS_LOCAL_NETWORK"
+      ],
+      "googleServicesFile": "./android/app/google-services.json"
+    },
+    "ios": {
+      "bundleIdentifier": "pe.obracontrol.inventario"
+    },
+    "plugins": [
+      "./plugins/local-api",
+      "expo-sharing",
+      "expo-notifications",
+      "@react-native-google-signin/google-signin"
+    ]
+  }
+}
